@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure UPI Payment - Randomized Keypad Demo</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <svg class="shield-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <path class="check-mark" d="M9 12l2 2 4-4"></path>
+                </svg>
+                <h1>Secure UPI Payment</h1>
+            </div>
+            <div class="security-badge">
+                <span class="badge-icon">🔒</span>
+                <span>Anti-Shoulder Surfing</span>
+            </div>
+        </header>
+
+        <!-- Info Banner -->
+        <div class="info-banner">
+            <div class="info-icon">💡</div>
+            <div class="info-content">
+                <h3>How This Protects You</h3>
+                <p>The keypad numbers shuffle on every transaction, making it impossible for onlookers or CCTV cameras to steal your PIN by watching which positions you tap.</p>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Comparison Toggle -->
+            <div class="mode-toggle">
+                <button class="toggle-btn" id="secureBtn" onclick="setMode('secure')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                    Secure Mode
+                </button>
+                <button class="toggle-btn" id="standardBtn" onclick="setMode('standard')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                    Standard Mode
+                </button>
+            </div>
+
+            <!-- Payment Card -->
+            <div class="payment-card">
+                <div class="card-header">
+                    <div class="merchant-info">
+                        <div class="merchant-icon">🏪</div>
+                        <div>
+                            <h2>Merchant Store</h2>
+                            <p class="merchant-upi">merchant.store@upi</p>
+                        </div>
+                    </div>
+                    <div class="amount">
+                        <span class="currency">₹</span>
+                        <span class="value">1,299</span>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="security-status" id="securityStatus">
+                    <div class="status-indicator">
+                        <div class="status-dot"></div>
+                        <span id="statusText">Randomized Keypad Active</span>
+                    </div>
+                    <div class="shuffle-badge" id="shuffleBadge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="16 3 21 3 21 8"></polyline>
+                            <line x1="4" y1="20" x2="21" y2="3"></line>
+                            <polyline points="21 16 21 21 16 21"></polyline>
+                            <line x1="15" y1="15" x2="21" y2="21"></line>
+                            <line x1="4" y1="4" x2="9" y2="9"></line>
+                        </svg>
+                        Shuffled
+                    </div>
+                </div>
+
+                <!-- PIN Display -->
+                <div class="pin-section">
+                    <label>Enter UPI PIN</label>
+                    <div class="pin-display" id="pinDisplay">
+                        <span class="pin-dot"></span>
+                        <span class="pin-dot"></span>
+                        <span class="pin-dot"></span>
+                        <span class="pin-dot"></span>
+                        <span class="pin-dot"></span>
+                        <span class="pin-dot"></span>
+                    </div>
+                    <p class="pin-hint" id="pinLength">0/6 digits entered</p>
+                </div>
+
+                <!-- Keypad -->
+                <div class="keypad" id="keypad">
+                    <!-- Generated by JavaScript -->
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="btn-secondary" onclick="clearPin()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="1 4 1 10 7 10"></polyline>
+                            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                        </svg>
+                        Clear
+                    </button>
+                    <button class="btn-primary" onclick="submitPayment()" id="payBtn" disabled>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        Pay ₹1,299
+                    </button>
+                </div>
+            </div>
+
+            <!-- Attack Simulation -->
+            <div class="attack-demo" id="attackDemo">
+                <h3>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                        <line x1="12" y1="9" x2="12" y2="13"></line>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                    Attack Simulation
+                </h3>
+                <div class="attack-content">
+                    <div class="attack-scenario">
+                        <h4>Standard Keypad Vulnerability</h4>
+                        <p>Observer sees: Position 1 → Position 5 → Position 3 → Position 7</p>
+                        <p class="attack-result">🔓 <strong>PIN Stolen:</strong> 1537</p>
+                    </div>
+                    <div class="attack-scenario secure">
+                        <h4>Randomized Keypad Protection</h4>
+                        <p>Observer sees: Position 1 → Position 5 → Position 3 → Position 7</p>
+                        <p class="attack-result">✅ <strong>Positions change every time - PIN stays secure!</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>
+                    <strong>Demonstration of Randomized Keypad Security</strong><br>
+                    Technology based on established banking security practices and public domain algorithms.
+                </p>
+                <p class="attribution">
+                    Proposal for NPCI | UPI Security Enhancement | 2026
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
